@@ -11,7 +11,7 @@ The supplied `dlc-small-transparent.png` logo is used for the homepage lettering
 - **Videos** — a mobile-first live-stream information card and latest mix artwork, with local-only test audio playback.
 - **Contact** — an enquiry form delivered to `stuart@1976.london` through FormSubmit.
 
-The Mixcloud and Instagram destinations are the existing links from the site preview. The local test mix is served only by the development server from the ignored `Music-for-testing/` folder; it is not included in production builds. The Live card links out to Mixcloud Live; the site does not yet host a live stream.
+The Mixcloud and Instagram destinations are the existing links from the site preview. The local test mix is served only by the development server from the ignored `Music-for-testing/` folder; it is not included in production builds. The Videos page keeps the playback and download controls visible in production but disabled until public audio hosting is chosen. The Live card links out to Mixcloud Live; the site does not yet host a live stream.
 
 To enable the private local audio test on a fresh checkout, create `Music-for-testing/` and place these files in it:
 

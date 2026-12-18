@@ -3,7 +3,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 
 const isDevelopment = import.meta.env.DEV;
 const mixcloudLiveUrl = "https://www.mixcloud.com/live/DeLaCasa_Radio/";
-const mixcloudShowsUrl = "https://www.mixcloud.com/DeLaCasa_Radio/";
 ---
 
 <SiteLayout
@@ -93,14 +92,32 @@ const mixcloudShowsUrl = "https://www.mixcloud.com/DeLaCasa_Radio/";
               </p>
             </div>
           ) : (
-            <a
-              class="video-link"
-              href={mixcloudShowsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Listen on Mixcloud <span aria-hidden="true">↗</span>
-            </a>
+            <div class="latest-audio latest-audio-preview">
+              <div
+                class="audio-preview-controls"
+                role="group"
+                aria-label="Audio preview. Playback will be available when audio hosting is ready."
+              >
+                <button
+                  class="audio-preview-play"
+                  type="button"
+                  disabled
+                  aria-label="Playback unavailable"
+                >
+                  ▶
+                </button>
+                <div class="audio-preview-track" aria-hidden="true">
+                  <span></span>
+                </div>
+                <span class="audio-preview-time" aria-hidden="true">--:--</span>
+              </div>
+              <button class="video-link video-link-disabled" type="button" disabled>
+                Download coming soon <span aria-hidden="true">↓</span>
+              </button>
+              <p class="test-only-note">
+                Audio hosting is being set up. The private test mix stays on the Beelink.
+              </p>
+            </div>
           )}
         </div>
       </article>

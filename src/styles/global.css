@@ -744,8 +744,70 @@ body.video-page-theme {
   color-scheme: dark;
 }
 
+.audio-preview-controls {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid rgb(231 235 241 / 35%);
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  background: rgb(10 8 6 / 42%);
+}
+
+.audio-preview-play {
+  display: grid;
+  width: 34px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(231 235 241 / 42%);
+  border-radius: 50%;
+  padding-left: 2px;
+  color: #fffaf0;
+  background: rgb(255 255 255 / 8%);
+  font-size: 0.8rem;
+}
+
+.audio-preview-play:disabled,
+.video-link-disabled:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.audio-preview-track {
+  height: 4px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 28%);
+}
+
+.audio-preview-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #e7c982;
+}
+
+.audio-preview-time {
+  color: rgb(255 249 238 / 65%);
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .latest-audio .video-link {
   margin-top: 0.85rem;
+}
+
+.latest-audio-preview .video-link {
+  background: rgb(255 255 255 / 5%);
+}
+
+.latest-audio-preview .video-link:hover {
+  background: rgb(255 255 255 / 5%);
+  transform: none;
 }
 
 .test-only-note {
