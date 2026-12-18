@@ -90,8 +90,8 @@ textarea:focus-visible {
 
 .site-brand {
   display: block;
-  width: min(45vw, 280px);
-  min-width: 180px;
+  width: min(54vw, 360px);
+  min-width: 220px;
   margin: 0.25rem 0 0.25rem -0.5rem;
   line-height: 0;
 }
@@ -152,6 +152,36 @@ textarea:focus-visible {
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding-bottom: 2rem;
+}
+
+.partner-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  margin: 0;
+  text-align: left;
+}
+
+.partner-links a,
+.partner-link-placeholder {
+  color: var(--gold-bright);
+  font-family: "Courier New", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.partner-link-placeholder {
+  color: rgb(255 249 238 / 46%);
+}
+
+.contact-panel .partner-links {
+  margin-top: 1.4rem;
+  border-top: 1px solid rgb(230 235 242 / 24%);
+  padding-top: 1.1rem;
 }
 
 .video-card {
@@ -593,8 +623,8 @@ textarea:focus-visible {
 
 @media (max-width: 760px) {
   .site-brand {
-    width: min(62vw, 250px);
-    min-width: 155px;
+    width: min(82vw, 340px);
+    min-width: 0;
   }
 
   .contact-layout {
@@ -610,7 +640,7 @@ textarea:focus-visible {
   }
 
   .site-brand {
-    width: 210px;
+    width: min(82vw, 320px);
     margin-left: -0.35rem;
   }
 

@@ -2,7 +2,7 @@
 
 A minimal, two-page Astro website for De La Casa Radio.
 
-The supplied `dlc-small-transparent.png` logo leads the site. Every page uses the dark gold-to-chocolate gradient and subtle glitter texture, with a mobile-first layout.
+The supplied `dlc-tp-01.png` logo leads the site. Every page uses the dark gold-to-chocolate gradient and subtle glitter texture, with a mobile-first layout.
 
 ## Pages
 
@@ -10,6 +10,8 @@ The supplied `dlc-small-transparent.png` logo leads the site. Every page uses th
 - **Contact** — an enquiry form delivered to `stuart@1976.london` through FormSubmit.
 
 The floating controls link to the private GitHub repository on the left and Mixcloud, Instagram, and email on the right. The Contact/Home button switches based on the current page. Existing `/videos/` and `/media/` URLs redirect to `/`.
+
+Brixton Radio and Hub Studio appear beneath the main panel on both pages. Two additional partner-link placeholders are visible until their destinations are supplied.
 
 The local test mix is served only by the development server from the ignored `Music-for-testing/` folder. Playback and download controls are visible but disabled in production until public audio hosting is chosen. The Live card links to Mixcloud Live; the site does not yet host a live stream.
 
@@ -63,6 +65,7 @@ The form posts to FormSubmit and redirects to `https://dlc.1976.london/contact/?
 ```text
 public/images/          Station artwork and latest-mix cover
 src/
+  components/PartnerLinks.astro
   layouts/SiteLayout.astro
   pages/
     index.astro
