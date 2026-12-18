@@ -1,44 +1,126 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import logo from "../../dlc-small-transparent.png";
 
-const mixcloudUrl = "https://www.mixcloud.com/DeLaCasa_Radio/";
-const lineupUrl = "https://www.instagram.com/delacasaradio/p/DgP2HyDn9-F/";
+const isDevelopment = import.meta.env.DEV;
+const mixcloudLiveUrl = "https://www.mixcloud.com/live/DeLaCasa_Radio/";
 ---
 
 <SiteLayout
-  title="De La Casa Radio — Independent radio"
-  description="Find your next favourite DJ set, or see who’s on today. De La Casa Radio."
+  title="De La Casa Radio — Live & Latest"
+  description="Tune in to De La Casa Radio live updates and the latest DJ mix."
 >
-  <section class="home-hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-line"></span> Independent radio</p>
-      <h1 class="home-logo">
-        <img
-          src={logo.src}
-          width={logo.width}
-          height={logo.height}
-          alt="De La Casa Radio"
-          fetchpriority="high"
-        />
-      </h1>
-      <p class="hero-intro">Find your next favourite DJ set,<br />or see who’s on today.</p>
-      <div class="hero-actions">
-        <a class="button button-light" href={mixcloudUrl} target="_blank" rel="noopener noreferrer">
-          Listen on Mixcloud <span aria-hidden="true">↗</span>
-        </a>
-        <a class="button button-outline" href={lineupUrl} target="_blank" rel="noopener noreferrer">
-          Today’s line-up <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
+  <section class="video-page">
+    <header class="video-heading">
+      <p class="video-kicker">Independent radio · London</p>
+      <h1>Live &amp; Latest</h1>
+      <p>
+        Catch us live on Mixcloud, or settle in with the latest De La Casa
+        session.
+      </p>
+    </header>
 
-    <div class="record-stage" aria-hidden="true">
-      <div class="record">
-        <div class="record-label"></div>
-      </div>
-    </div>
+    <div class="video-gallery">
+      <article class="video-card live-card">
+        <div class="video-poster-frame">
+          <img
+            class="video-poster"
+            src="/images/dlc-live.png"
+            alt="A turntable ready for a live De La Casa Radio set"
+            fetchpriority="high"
+          />
+          <span class="video-badge">Live stream · In the works</span>
+        </div>
+        <div class="video-card-copy">
+          <p class="video-card-index">01 / LIVE RADIO</p>
+          <h2>From the booth to you</h2>
+          <p>
+            We’re exploring the best way to bring De La Casa Radio live to this
+            page. For now, check our Mixcloud Live room for stream updates.
+          </p>
+          <a
+            class="video-link"
+            href={mixcloudLiveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Check Mixcloud Live <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
 
-    <a class="hero-scroll" href="/media/">Explore the station <span aria-hidden="true">↓</span></a>
+      <article class="video-card latest-card">
+        <div class="video-poster-frame">
+          <img
+            class="video-poster"
+            src="/images/stuart-london-house-dlc4.jpg"
+            alt="Stuart London in the studio, artwork for the latest House mix"
+            loading="lazy"
+          />
+          <span class="video-badge latest-badge">Latest mix</span>
+          <img
+            class="vinyl-stamp"
+            src="/images/dlc-vinyl.png"
+            alt=""
+            loading="lazy"
+          />
+        </div>
+        <div class="video-card-copy">
+          <p class="video-card-index">02 / LATEST SESSION</p>
+          <h2>Stuart London — House — DLC4</h2>
+          <p>
+            A studio session from the De La Casa Radio family. Press play and
+            settle in.
+          </p>
+          {isDevelopment ? (
+            <div class="latest-audio">
+              <audio
+                controls
+                preload="none"
+                aria-label="Play Stuart London - House - DLC4"
+              >
+                <source src="/test-media/dlc4.mp3" type="audio/mpeg" />
+                Your browser does not support embedded audio.
+              </audio>
+              <a
+                class="video-link"
+                href="/test-media/dlc4-download.mp3"
+              >
+                Download test mix <span aria-hidden="true">↓</span>
+              </a>
+              <p class="test-only-note">
+                Private Beelink test mix · visible in development only
+              </p>
+            </div>
+          ) : (
+            <div class="latest-audio latest-audio-preview">
+              <div
+                class="audio-preview-controls"
+                role="group"
+                aria-label="Audio preview. Playback will be available when audio hosting is ready."
+              >
+                <button
+                  class="audio-preview-play"
+                  type="button"
+                  disabled
+                  aria-label="Playback unavailable"
+                >
+                  ▶
+                </button>
+                <div class="audio-preview-track" aria-hidden="true">
+                  <span></span>
+                </div>
+                <span class="audio-preview-time" aria-hidden="true">--:--</span>
+              </div>
+              <button class="video-link video-link-disabled" type="button" disabled>
+                Download coming soon <span aria-hidden="true">↓</span>
+              </button>
+              <p class="test-only-note">
+                Audio hosting is being set up. The private test mix stays on the Beelink.
+              </p>
+            </div>
+          )}
+        </div>
+      </article>
+    </div>
   </section>
 </SiteLayout>

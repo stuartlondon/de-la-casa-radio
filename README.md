@@ -1,17 +1,17 @@
 # De La Casa Radio
 
-A minimal, four-page Astro website for De La Casa Radio.
+A minimal, two-page Astro website for De La Casa Radio.
 
-The supplied `dlc-small-transparent.png` logo is used for the homepage lettering. The deep blue from the logo is the site-wide base colour; the Live & Latest page has its own dark gold-to-chocolate theme.
+The supplied `dlc-small-transparent.png` logo leads the site. Every page uses the dark gold-to-chocolate gradient and subtle glitter texture, with a mobile-first layout.
 
 ## Pages
 
-- **Home** — station introduction and links to Mixcloud and today's line-up.
-- **Media** — current Mixcloud access, live-stream research, and a development-only Beelink audio playback/download test.
-- **Videos** — a mobile-first live-stream information card and latest mix artwork, with local-only test audio playback.
+- **Home** — Live & Latest cards for Mixcloud Live and the latest DJ mix.
 - **Contact** — an enquiry form delivered to `stuart@1976.london` through FormSubmit.
 
-The Mixcloud and Instagram destinations are the existing links from the site preview. The local test mix is served only by the development server from the ignored `Music-for-testing/` folder; it is not included in production builds. The Videos page keeps the playback and download controls visible in production but disabled until public audio hosting is chosen. The Live card links out to Mixcloud Live; the site does not yet host a live stream.
+The floating controls link to the private GitHub repository on the left and Mixcloud, Instagram, and email on the right. The Contact/Home button switches based on the current page. Existing `/videos/` and `/media/` URLs redirect to `/`.
+
+The local test mix is served only by the development server from the ignored `Music-for-testing/` folder. Playback and download controls are visible but disabled in production until public audio hosting is chosen. The Live card links to Mixcloud Live; the site does not yet host a live stream.
 
 To enable the private local audio test on a fresh checkout, create `Music-for-testing/` and place these files in it:
 
@@ -66,8 +66,6 @@ src/
   layouts/SiteLayout.astro
   pages/
     index.astro
-    media.astro
-    videos.astro
     contact.astro
   styles/global.css
 ```
