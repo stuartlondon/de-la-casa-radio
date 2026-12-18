@@ -1,0 +1,44 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import logo from "../../dlc-small-transparent.png";
+
+const mixcloudUrl = "https://www.mixcloud.com/DeLaCasa_Radio/";
+const lineupUrl = "https://www.instagram.com/delacasaradio/p/DgP2HyDn9-F/";
+---
+
+<SiteLayout
+  title="De La Casa Radio — Independent radio"
+  description="Find your next favourite DJ set, or see who’s on today. De La Casa Radio."
+>
+  <section class="home-hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Independent radio</p>
+      <h1 class="home-logo">
+        <img
+          src={logo.src}
+          width={logo.width}
+          height={logo.height}
+          alt="De La Casa Radio"
+          fetchpriority="high"
+        />
+      </h1>
+      <p class="hero-intro">Find your next favourite DJ set,<br />or see who’s on today.</p>
+      <div class="hero-actions">
+        <a class="button button-light" href={mixcloudUrl} target="_blank" rel="noopener noreferrer">
+          Listen on Mixcloud <span aria-hidden="true">↗</span>
+        </a>
+        <a class="button button-outline" href={lineupUrl} target="_blank" rel="noopener noreferrer">
+          Today’s line-up <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="record-stage" aria-hidden="true">
+      <div class="record">
+        <div class="record-label"></div>
+      </div>
+    </div>
+
+    <a class="hero-scroll" href="/media/">Explore the station <span aria-hidden="true">↓</span></a>
+  </section>
+</SiteLayout>

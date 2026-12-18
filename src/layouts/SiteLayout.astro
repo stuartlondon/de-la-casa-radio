@@ -1,0 +1,57 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+const navigation = [
+  { href: "/", label: "Home" },
+  { href: "/media/", label: "Media" },
+  { href: "/videos/", label: "Videos" },
+  { href: "/contact/", label: "Contact" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050a82" />
+    <title>{title}</title>
+  </head>
+  <body class:list={{ "video-page-theme": currentPath === "/videos/" }}>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label="De La Casa Radio home">
+          <span class="mini-record" aria-hidden="true"></span>
+          <span>De La Casa Radio</span>
+        </a>
+        <nav aria-label="Main navigation">
+          {navigation.map(({ href, label }) => (
+            <a
+              href={href}
+              aria-current={currentPath === href ? "page" : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <a href="/">De La Casa Radio</a>
+        <span>Independent radio · London</span>
+      </footer>
+    </div>
+  </body>
+</html>

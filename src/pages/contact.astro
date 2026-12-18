@@ -1,0 +1,70 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const sent = Astro.url.searchParams.get("sent") === "1";
+---
+
+<SiteLayout
+  title="Contact — De La Casa Radio"
+  description="Get in touch with De La Casa Radio."
+>
+  <section class="contact-layout">
+    <div class="contact-intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Get in touch</p>
+      <h1>Say <span>hello.</span></h1>
+      <p>
+        DJs, listeners, friends and collaborators — we’d love to hear from you.
+      </p>
+      <a class="contact-email" href="mailto:stuart@1976.london">
+        stuart@1976.london <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="contact-panel">
+      {sent && (
+        <p class="form-status" role="status">
+          Thanks for getting in touch. Your message has been sent.
+        </p>
+      )}
+      <form
+        class="contact-form"
+        method="post"
+        action="https://formsubmit.co/stuart@1976.london"
+      >
+        <input type="hidden" name="_subject" value="De La Casa Radio message" />
+        <input type="hidden" name="_template" value="table" />
+        <input
+          type="hidden"
+          name="_next"
+          value="https://dlc.1976.london/contact/?sent=1"
+        />
+        <input
+          class="form-honey"
+          type="text"
+          name="_honey"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        <div class="form-field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="form-field">
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="form-field">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <button class="button button-light" type="submit">Send message <span aria-hidden="true">↗</span></button>
+        <p class="form-note">
+          This form is delivered through FormSubmit to stuart@1976.london.
+        </p>
+      </form>
+    </div>
+  </section>
+</SiteLayout>
