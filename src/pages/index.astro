@@ -1,128 +1,100 @@
 ---
+import communityImage from "../../De-La-Casa-Radio.png";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PartnerLinks from "../components/PartnerLinks.astro";
 
-const isDevelopment = import.meta.env.DEV;
-const mixcloudLiveUrl = "https://www.mixcloud.com/live/DeLaCasa_Radio/";
+const mixcloudUrl = "https://www.mixcloud.com/DeLaCasa_Radio/";
+const lineupUrl = "https://www.instagram.com/delacasaradio/p/DgP2HyDn9-F/";
+const instagramProfileUrl = "https://www.instagram.com/delacasaradio/";
 ---
 
 <SiteLayout
-  title="De La Casa Radio — Live & Latest"
-  description="Tune in to De La Casa Radio live updates and the latest DJ mix."
+  title="De La Casa Radio — Independent radio"
+  description="Find your next favourite DJ set, or see who’s on today. De La Casa Radio."
 >
-  <section class="video-page">
-    <header class="video-heading">
-      <p class="video-kicker">Independent radio · London</p>
-      <h1>Live &amp; Latest</h1>
-      <p>
-        Catch us live on Mixcloud, or settle in with the latest De La Casa
-        session.
-      </p>
-    </header>
-
-    <div class="video-gallery">
-      <article class="video-card live-card">
-        <div class="video-poster-frame">
-          <img
-            class="video-poster"
-            src="/images/dlc-live.png"
-            alt="A turntable ready for a live De La Casa Radio set"
-            fetchpriority="high"
-          />
-          <span class="video-badge">Live stream · In the works</span>
-        </div>
-        <div class="video-card-copy">
-          <p class="video-card-index">01 / LIVE RADIO</p>
-          <h2>From the booth to you</h2>
-          <p>
-            We’re exploring the best way to bring De La Casa Radio live to this
-            page. For now, check our Mixcloud Live room for stream updates.
-          </p>
+  <section class="home-page">
+    <div class="home-panel">
+      <img
+        class="home-community-image"
+        src={communityImage.src}
+        width={communityImage.width}
+        height={communityImage.height}
+        alt="The De La Casa Radio community together in central London"
+        fetchpriority="high"
+      />
+      <div class="home-panel-copy">
+        <p class="video-kicker">Independent radio · London</p>
+        <h1>Good music.<br />Good people.</h1>
+        <p class="home-intro">
+          Find your next favourite DJ set, or see who’s on today.
+        </p>
+        <div class="home-actions">
+          <a class="button button-light" href="/videos/">
+            Explore videos <span aria-hidden="true">↗</span>
+          </a>
           <a
-            class="video-link"
-            href={mixcloudLiveUrl}
+            class="button button-outline"
+            href={lineupUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Check Mixcloud Live <span aria-hidden="true">↗</span>
+            Today’s line-up <span aria-hidden="true">↗</span>
           </a>
         </div>
-      </article>
+      </div>
+    </div>
 
-      <article class="video-card latest-card">
-        <div class="video-poster-frame">
+    <div class="home-feature-grid">
+      <a
+        class="home-feature-card mixcloud-feature"
+        href={mixcloudUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="home-feature-artwork">
           <img
-            class="video-poster"
             src="/images/stuart-london-house-dlc4.jpg"
             alt="Stuart London in the studio, artwork for the latest House mix"
             loading="lazy"
           />
-          <span class="video-badge latest-badge">Latest mix</span>
+          <span class="vinyl-record" aria-hidden="true">
+            <span class="vinyl-label">DLC</span>
+          </span>
+          <span class="home-feature-tag">Mixcloud</span>
+        </div>
+        <div class="home-feature-copy">
+          <p class="video-card-index">LISTEN IN</p>
+          <h2>De La Casa on Mixcloud</h2>
+          <span class="home-feature-link">
+            Explore the mixes <span aria-hidden="true">↗</span>
+          </span>
+        </div>
+      </a>
+
+      <a
+        class="home-feature-card instagram-feature"
+        href={instagramProfileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="home-feature-artwork">
           <img
-            class="vinyl-stamp"
-            src="/images/dlc-vinyl.png"
-            alt=""
+            src="/images/dlc-live.png"
+            alt="A turntable in the De La Casa Radio studio"
             loading="lazy"
           />
+          <span class="home-feature-tag">Instagram</span>
         </div>
-        <div class="video-card-copy">
-          <p class="video-card-index">02 / LATEST SESSION</p>
-          <h2>Stuart London — House — DLC4</h2>
-          <p>
-            A studio session from the De La Casa Radio family. Press play and
-            settle in.
-          </p>
-          {isDevelopment ? (
-            <div class="latest-audio">
-              <audio
-                controls
-                preload="none"
-                aria-label="Play Stuart London - House - DLC4"
-              >
-                <source src="/test-media/dlc4.mp3" type="audio/mpeg" />
-                Your browser does not support embedded audio.
-              </audio>
-              <a
-                class="video-link"
-                href="/test-media/dlc4-download.mp3"
-              >
-                Download test mix <span aria-hidden="true">↓</span>
-              </a>
-              <p class="test-only-note">
-                Private Beelink test mix · visible in development only
-              </p>
-            </div>
-          ) : (
-            <div class="latest-audio latest-audio-preview">
-              <div
-                class="audio-preview-controls"
-                role="group"
-                aria-label="Audio preview. Playback will be available when audio hosting is ready."
-              >
-                <button
-                  class="audio-preview-play"
-                  type="button"
-                  disabled
-                  aria-label="Playback unavailable"
-                >
-                  ▶
-                </button>
-                <div class="audio-preview-track" aria-hidden="true">
-                  <span></span>
-                </div>
-                <span class="audio-preview-time" aria-hidden="true">--:--</span>
-              </div>
-              <button class="video-link video-link-disabled" type="button" disabled>
-                Download coming soon <span aria-hidden="true">↓</span>
-              </button>
-              <p class="test-only-note">
-                Audio hosting is being set up. The private test mix stays on the Beelink.
-              </p>
-            </div>
-          )}
+        <div class="home-feature-copy">
+          <p class="video-card-index">FROM THE COMMUNITY</p>
+          <h2>De La Casa on Instagram</h2>
+          <span class="home-feature-link">
+            Explore the feed <span aria-hidden="true">↗</span>
+          </span>
         </div>
-      </article>
+      </a>
     </div>
+
     <PartnerLinks />
   </section>
 </SiteLayout>

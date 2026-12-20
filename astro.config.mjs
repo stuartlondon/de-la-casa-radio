@@ -148,7 +148,6 @@ export default defineConfig({
   site: "https://dlc.1976.london",
   redirects: {
     "/media": "/",
-    "/videos": "/",
   },
   vite: {
     plugins: [localTestMediaPlugin()],

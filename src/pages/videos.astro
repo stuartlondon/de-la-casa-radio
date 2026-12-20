@@ -1,0 +1,114 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PartnerLinks from "../components/PartnerLinks.astro";
+
+const videos = [
+  {
+    id: "13d6ca49ac4e8ee06535365da9e6f6cd",
+    title: "Street Light Study",
+    description:
+      "A quiet urban frame built around texture, rhythm, and a single point of movement.",
+  },
+  {
+    id: "477f9174642e1b44f70dd9efec65af39",
+    title: "Palm Square Atmosphere",
+    description:
+      "Sunlit public space, layered motion, and a softer pace designed to hold the eye.",
+  },
+];
+
+const streamThumbnail = (id: string) =>
+  `https://customer-dirlidueg484hyrb.cloudflarestream.com/${id}/thumbnails/thumbnail.jpg?height=600`;
+---
+
+<SiteLayout
+  title="Video Gallery — De La Casa Radio"
+  description="A selection of De La Casa Radio videos, presented with Cloudflare Stream."
+  themeClass="stream-gallery-theme"
+>
+  <section class="stream-gallery-page">
+    <header class="stream-gallery-heading">
+      <p class="video-kicker">De La Casa Radio · Watch</p>
+      <h1>Video Gallery</h1>
+      <p>
+        A compact selection of motion, place, and atmosphere from the De La Casa
+        Radio world.
+      </p>
+    </header>
+
+    <div class="stream-gallery-grid">
+      {videos.map((video) => (
+        <article class="stream-gallery-card">
+          <button
+            class="stream-thumbnail"
+            type="button"
+            data-stream-id={video.id}
+            data-stream-title={video.title}
+            aria-label={`Play ${video.title}`}
+          >
+            <img
+              src={streamThumbnail(video.id)}
+              alt=""
+              loading="lazy"
+            />
+            <span class="stream-play-icon" aria-hidden="true">▶</span>
+          </button>
+          <div class="stream-gallery-copy">
+            <h2>{video.title}</h2>
+            <p>{video.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <dialog class="stream-dialog" aria-label="Video player">
+      <div class="stream-dialog-bar">
+        <p class="stream-dialog-title"></p>
+        <button class="stream-dialog-close" type="button" aria-label="Close video">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="stream-player-frame">
+        <iframe
+          title="De La Casa Radio video player"
+          src="about:blank"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </dialog>
+
+    <PartnerLinks />
+  </section>
+</SiteLayout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".stream-dialog");
+  const player = dialog?.querySelector<HTMLIFrameElement>("iframe");
+  const title = dialog?.querySelector<HTMLElement>(".stream-dialog-title");
+  const closeButton =
+    dialog?.querySelector<HTMLButtonElement>(".stream-dialog-close");
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-stream-id]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const id = button.dataset.streamId;
+        if (!dialog || !player || !title || !id) {
+          throw new Error("Unable to open the selected video.");
+        }
+
+        title.textContent = button.dataset.streamTitle ?? "";
+        player.src = `https://customer-dirlidueg484hyrb.cloudflarestream.com/${id}/iframe?autoplay=true`;
+        dialog.showModal();
+      });
+    });
+
+  closeButton?.addEventListener("click", () => dialog?.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener("close", () => {
+    if (player) player.src = "about:blank";
+  });
+</script>

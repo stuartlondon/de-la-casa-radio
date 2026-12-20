@@ -1,17 +1,20 @@
 # De La Casa Radio
 
-A minimal, two-page Astro website for De La Casa Radio.
+A minimal, three-page Astro website for De La Casa Radio.
 
-The supplied `dlc-tp-01.png` logo leads the site. Every page uses the dark gold-to-chocolate gradient and subtle glitter texture, with a mobile-first layout.
+The supplied `dlc-tp-01.png` logo leads the site. The Home and Contact pages use the dark gold-to-chocolate gradient; Videos has its own dark multicolor gallery gradient. The site uses a mobile-first layout.
 
 ## Pages
 
-- **Home** — Live & Latest cards for Mixcloud Live and the latest DJ mix.
+- **Home** — Community artwork, a rotating-record Mixcloud card, and an Instagram profile card.
+- **Videos** — Cloudflare Stream video gallery.
 - **Contact** — an enquiry form delivered to `stuart@1976.london` through FormSubmit.
 
-The floating controls link to the private GitHub repository on the left and Mixcloud, Instagram, and email on the right. The Contact/Home button switches based on the current page. Existing `/videos/` and `/media/` URLs redirect to `/`.
+The floating controls link to the private GitHub repository on the left. Mixcloud and Instagram remain on the right, alongside page icons for Videos and Contact; each page's own icon becomes a Home icon. The legacy `/media/` URL redirects to `/`.
 
-Brixton Radio and Hub Studio appear beneath the main panel on both pages. Two additional partner-link placeholders are visible until their destinations are supplied.
+The Home Instagram card links directly to the DLC profile. Instagram blocks the public post embed in the current browser context; a live, automatically updating feed would require a Meta/Instagram API integration and its credentials.
+
+Brixton Radio and Hub Studio appear beneath the main content on all pages. Two additional partner-link placeholders are visible until their destinations are supplied.
 
 The local test mix is served only by the development server from the ignored `Music-for-testing/` folder. Playback and download controls are visible but disabled in production until public audio hosting is chosen. The Live card links to Mixcloud Live; the site does not yet host a live stream.
 
@@ -22,7 +25,7 @@ Stuart London - House - DLC4.mp3
 Stuart London - House - DLC4.jpg
 ```
 
-That folder is intentionally Git-ignored. The MP3 is served only by Astro's local development server; it is not part of the production site or deployment ZIP.
+That folder is intentionally Git-ignored. The MP3 is served only by Astro's local development server; it is not part of the production site or deployment ZIP. The site does not host a live radio stream; Mixcloud remains linked from the floating social controls.
 
 ## Run locally
 
@@ -69,6 +72,7 @@ src/
   layouts/SiteLayout.astro
   pages/
     index.astro
+    videos.astro
     contact.astro
   styles/global.css
 ```

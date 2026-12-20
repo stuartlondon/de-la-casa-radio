@@ -5,11 +5,13 @@ import logo from "../../dlc-tp-01.png";
 interface Props {
   title: string;
   description: string;
+  themeClass?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, themeClass = "" } = Astro.props;
 const currentPath = Astro.url.pathname;
 const isContactPage = currentPath.startsWith("/contact");
+const isVideosPage = currentPath.startsWith("/videos");
 ---
 
 <!doctype html>
@@ -21,7 +23,7 @@ const isContactPage = currentPath.startsWith("/contact");
     <meta name="theme-color" content="#3d2918" />
     <title>{title}</title>
   </head>
-  <body class="site-theme">
+  <body class:list={["site-theme", themeClass]}>
     <div class="site-shell">
       <a class="site-brand" href="/" aria-label="De La Casa Radio home">
         <img
@@ -52,13 +54,9 @@ const isContactPage = currentPath.startsWith("/contact");
             />
           </svg>
         </a>
-        <a class="page-action" href={isContactPage ? "/" : "/contact/"}>
-          {isContactPage ? "Home" : "Contact"}
-          <span aria-hidden="true">↗</span>
-        </a>
       </div>
 
-      <nav class="social-dock" aria-label="Social links">
+      <nav class="social-dock" aria-label="Social and page links">
         <a
           class="floating-icon"
           href="https://www.mixcloud.com/DeLaCasa_Radio/"
@@ -108,18 +106,56 @@ const isContactPage = currentPath.startsWith("/contact");
         </a>
         <a
           class="floating-icon"
-          href="mailto:stuart@1976.london"
-          aria-label="Email De La Casa Radio"
+          href={isVideosPage ? "/" : "/videos/"}
+          aria-label={isVideosPage ? "Home" : "Videos"}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M3 6.5h18v12H3zM3.5 7l8.5 7 8.5-7"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.8"
-            />
+            {isVideosPage ? (
+              <path
+                d="m3 10 9-7 9 7M5.5 9v11h13V9M9.5 20v-6h5v6"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              />
+            ) : (
+              <path
+                d="M3 6.5h12a2 2 0 0 1 2 2v1l4-2v9l-4-2v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              />
+            )}
+          </svg>
+        </a>
+        <a
+          class="floating-icon"
+          href={isContactPage ? "/" : "/contact/"}
+          aria-label={isContactPage ? "Home" : "Contact"}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {isContactPage ? (
+              <path
+                d="m3 10 9-7 9 7M5.5 9v11h13V9M9.5 20v-6h5v6"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              />
+            ) : (
+              <path
+                d="M3 6.5h18v12H3zM3.5 7l8.5 7 8.5-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              />
+            )}
           </svg>
         </a>
       </nav>
