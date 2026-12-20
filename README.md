@@ -2,7 +2,7 @@
 
 A minimal, three-page Astro website for De La Casa Radio.
 
-The supplied `dlc-tp-01.png` logo leads the site. The Home and Contact pages use the dark gold-to-chocolate gradient; Videos has its own dark multicolor gallery gradient. The site uses a mobile-first layout.
+The supplied `dlc-tp-01.png` logo leads the site. Home uses a dark gold-to-chocolate gradient, Videos uses a dark multicolor gallery gradient, and Contact has a blue-to-teal gradient. The site uses a mobile-first layout.
 
 ## Pages
 
@@ -11,6 +11,8 @@ The supplied `dlc-tp-01.png` logo leads the site. The Home and Contact pages use
 - **Contact** — sign-up details for shows, live events, and the community, with an enquiry form delivered to `contact@dlc.london` through FormSubmit.
 
 The floating controls link to the private GitHub repository on the left. Mixcloud and Instagram remain on the right, alongside page icons for Videos and Contact; each page's own icon becomes a Home icon. The legacy `/media/` URL redirects to `/`.
+
+The shared controls show subtle labels on hover or keyboard focus; on touch screens, labels fade in near the bottom of the page. Each page includes canonical, Open Graph, and Twitter card metadata using the community image.
 
 The Home Instagram card links directly to the DLC profile. Instagram blocks the public post embed in the current browser context; a live, automatically updating feed would require a Meta/Instagram API integration and its credentials.
 

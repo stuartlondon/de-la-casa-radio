@@ -1076,6 +1076,7 @@ body.contact-signup-theme .form-field textarea {
 }
 
 .floating-icon {
+  position: relative;
   display: grid;
   width: 48px;
   aspect-ratio: 1;
@@ -1101,6 +1102,45 @@ body.contact-signup-theme .form-field textarea {
 .floating-icon svg {
   width: 22px;
   height: 22px;
+}
+
+.floating-label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.65rem);
+  color: rgb(255 250 240 / 86%);
+  font-family: "Courier New", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 80%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(5px, -50%);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.floating-label-right {
+  right: auto;
+  left: calc(100% + 0.65rem);
+  transform: translate(-5px, -50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .floating-icon:hover .floating-label,
+  .floating-icon:focus-visible .floating-label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (hover: none), (max-width: 760px) {
+  body.mobile-dock-labels-visible .floating-label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
 }
 
 .sr-only {
