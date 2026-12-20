@@ -1,6 +1,5 @@
 ---
 import communityImage from "../../De-La-Casa-Radio.png";
-import mixcloudImage from "../../dlc-for-home-mixcloud.png";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PartnerLinks from "../components/PartnerLinks.astro";
 
@@ -53,13 +52,180 @@ const instagramProfileUrl = "https://www.instagram.com/delacasaradio/";
         rel="noopener noreferrer"
       >
         <div class="home-feature-artwork">
-          <img
-            src={mixcloudImage.src}
-            width={mixcloudImage.width}
-            height={mixcloudImage.height}
-            alt="De La Casa Radio Mixcloud profile with station logo and follower counts"
-            loading="lazy"
-          />
+          <svg
+            class="mixcloud-visual"
+            viewBox="0 0 400 400"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <radialGradient id="mixcloud-backdrop" cx="25%" cy="10%" r="95%">
+                <stop offset="0%" stop-color="#76511f" />
+                <stop offset="55%" stop-color="#352319" />
+                <stop offset="100%" stop-color="#100c0a" />
+              </radialGradient>
+              <radialGradient id="mixcloud-vinyl" cx="38%" cy="32%" r="75%">
+                <stop offset="0%" stop-color="#42403b" />
+                <stop offset="58%" stop-color="#171615" />
+                <stop offset="100%" stop-color="#080808" />
+              </radialGradient>
+              <linearGradient id="mixcloud-label" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe2a6" />
+                <stop offset="100%" stop-color="#b57e32" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#mixcloud-backdrop)" />
+            <path
+              d="M42 304h316M58 321h284"
+              fill="none"
+              stroke="#fffaf0"
+              stroke-opacity=".14"
+              stroke-width="1"
+            />
+            <g fill="#ffe2a6" fill-opacity=".52">
+              <rect x="88" y="338" width="4" height="14" rx="2" />
+              <rect x="101" y="330" width="4" height="22" rx="2" />
+              <rect x="114" y="335" width="4" height="17" rx="2" />
+              <rect x="127" y="326" width="4" height="26" rx="2" />
+              <rect x="140" y="332" width="4" height="20" rx="2" />
+              <rect x="153" y="323" width="4" height="29" rx="2" />
+              <rect x="166" y="329" width="4" height="23" rx="2" />
+              <rect x="179" y="319" width="4" height="33" rx="2" />
+              <rect x="192" y="325" width="4" height="27" rx="2" />
+              <rect x="205" y="318" width="4" height="34" rx="2" />
+              <rect x="218" y="326" width="4" height="26" rx="2" />
+              <rect x="231" y="331" width="4" height="21" rx="2" />
+              <rect x="244" y="324" width="4" height="28" rx="2" />
+              <rect x="257" y="333" width="4" height="19" rx="2" />
+              <rect x="270" y="327" width="4" height="25" rx="2" />
+              <rect x="283" y="336" width="4" height="16" rx="2" />
+              <rect x="296" y="330" width="4" height="22" rx="2" />
+              <rect x="309" y="339" width="4" height="13" rx="2" />
+            </g>
+            <circle
+              cx="200"
+              cy="184"
+              r="131"
+              fill="#100e0c"
+              stroke="#d7d0c3"
+              stroke-opacity=".74"
+              stroke-width="2"
+            />
+            <g class="mixcloud-disc">
+              <circle cx="200" cy="184" r="123" fill="url(#mixcloud-vinyl)" />
+              <circle
+                cx="200"
+                cy="184"
+                r="110"
+                fill="none"
+                stroke="#ffffff"
+                stroke-opacity=".13"
+                stroke-width="1"
+              />
+              <circle
+                cx="200"
+                cy="184"
+                r="98"
+                fill="none"
+                stroke="#ffffff"
+                stroke-opacity=".1"
+                stroke-width="1"
+              />
+              <circle
+                cx="200"
+                cy="184"
+                r="83"
+                fill="none"
+                stroke="#ffffff"
+                stroke-opacity=".13"
+                stroke-width="1"
+              />
+              <circle
+                cx="200"
+                cy="184"
+                r="67"
+                fill="none"
+                stroke="#ffffff"
+                stroke-opacity=".1"
+                stroke-width="1"
+              />
+              <path
+                d="M200 184v-114"
+                fill="none"
+                stroke="#fffaf0"
+                stroke-dasharray="14 12"
+                stroke-opacity=".2"
+                stroke-width="2"
+              />
+            </g>
+            <circle
+              cx="200"
+              cy="184"
+              r="48"
+              fill="url(#mixcloud-label)"
+              stroke="#fffaf0"
+              stroke-opacity=".7"
+              stroke-width="1.5"
+            />
+            <circle cx="200" cy="184" r="4" fill="#21170d" />
+            <text
+              x="200"
+              y="172"
+              text-anchor="middle"
+              fill="#21170d"
+              font-family="Arial, Helvetica, sans-serif"
+              font-size="12"
+              font-weight="800"
+              letter-spacing="1.2"
+            >DE LA</text>
+            <text
+              x="200"
+              y="188"
+              text-anchor="middle"
+              fill="#21170d"
+              font-family="Arial, Helvetica, sans-serif"
+              font-size="13"
+              font-weight="800"
+              letter-spacing="1"
+            >CASA</text>
+            <text
+              x="200"
+              y="203"
+              text-anchor="middle"
+              fill="#21170d"
+              font-family="Arial, Helvetica, sans-serif"
+              font-size="8"
+              font-weight="700"
+              letter-spacing="2"
+            >RADIO</text>
+            <path
+              d="m291 79 21 21-62 62"
+              fill="none"
+              stroke="#d7d0c3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="7"
+            />
+            <circle
+              cx="250"
+              cy="164"
+              r="8"
+              fill="#ffe2a6"
+              stroke="#21170d"
+              stroke-width="3"
+            />
+            <text
+              x="200"
+              y="380"
+              text-anchor="middle"
+              fill="#fffaf0"
+              fill-opacity=".78"
+              font-family="Courier New, monospace"
+              font-size="10"
+              font-weight="700"
+              letter-spacing="3"
+            >DE LA CASA RADIO · LONDON</text>
+          </svg>
           <span class="home-feature-tag">Mixcloud</span>
         </div>
         <div class="home-feature-copy">

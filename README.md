@@ -6,7 +6,7 @@ The supplied `dlc-tp-01.png` logo leads the site. The Home and Contact pages use
 
 ## Pages
 
-- **Home** — Community artwork, a Mixcloud profile card with a subtle hover animation, and an Instagram profile card.
+- **Home** — Community artwork, a scalable animated SVG Mixcloud card, and an Instagram profile card.
 - **Videos** — Cloudflare Stream video gallery.
 - **Contact** — an enquiry form delivered to `contact@dlc.london` through FormSubmit.
 
