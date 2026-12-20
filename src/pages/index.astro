@@ -1,5 +1,6 @@
 ---
 import communityImage from "../../De-La-Casa-Radio.png";
+import mixcloudImage from "../../dlc-for-home-mixcloud.png";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PartnerLinks from "../components/PartnerLinks.astro";
 
@@ -53,13 +54,12 @@ const instagramProfileUrl = "https://www.instagram.com/delacasaradio/";
       >
         <div class="home-feature-artwork">
           <img
-            src="/images/stuart-london-house-dlc4.jpg"
-            alt="Stuart London in the studio, artwork for the latest House mix"
+            src={mixcloudImage.src}
+            width={mixcloudImage.width}
+            height={mixcloudImage.height}
+            alt="De La Casa Radio Mixcloud profile with station logo and follower counts"
             loading="lazy"
           />
-          <span class="vinyl-record" aria-hidden="true">
-            <span class="vinyl-label">DLC</span>
-          </span>
           <span class="home-feature-tag">Mixcloud</span>
         </div>
         <div class="home-feature-copy">

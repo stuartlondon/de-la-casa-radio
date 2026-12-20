@@ -6,9 +6,9 @@ The supplied `dlc-tp-01.png` logo leads the site. The Home and Contact pages use
 
 ## Pages
 
-- **Home** — Community artwork, a rotating-record Mixcloud card, and an Instagram profile card.
+- **Home** — Community artwork, a Mixcloud profile card with a subtle hover animation, and an Instagram profile card.
 - **Videos** — Cloudflare Stream video gallery.
-- **Contact** — an enquiry form delivered to `stuart@1976.london` through FormSubmit.
+- **Contact** — an enquiry form delivered to `contact@dlc.london` through FormSubmit.
 
 The floating controls link to the private GitHub repository on the left. Mixcloud and Instagram remain on the right, alongside page icons for Videos and Contact; each page's own icon becomes a Home icon. The legacy `/media/` URL redirects to `/`.
 

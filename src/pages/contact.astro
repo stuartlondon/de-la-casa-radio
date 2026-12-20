@@ -3,6 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import PartnerLinks from "../components/PartnerLinks.astro";
 
 const sent = Astro.url.searchParams.get("sent") === "1";
+const contactEmail = "contact@dlc.london";
 ---
 
 <SiteLayout
@@ -16,8 +17,8 @@ const sent = Astro.url.searchParams.get("sent") === "1";
       <p>
         DJs, listeners, friends and collaborators — we’d love to hear from you.
       </p>
-      <a class="contact-email" href="mailto:stuart@1976.london">
-        stuart@1976.london <span aria-hidden="true">↗</span>
+      <a class="contact-email" href={`mailto:${contactEmail}`}>
+        {contactEmail} <span aria-hidden="true">↗</span>
       </a>
     </div>
 
@@ -30,7 +31,7 @@ const sent = Astro.url.searchParams.get("sent") === "1";
       <form
         class="contact-form"
         method="post"
-        action="https://formsubmit.co/stuart@1976.london"
+        action={`https://formsubmit.co/${contactEmail}`}
       >
         <input type="hidden" name="_subject" value="De La Casa Radio message" />
         <input type="hidden" name="_template" value="table" />
@@ -63,7 +64,7 @@ const sent = Astro.url.searchParams.get("sent") === "1";
 
         <button class="button button-light" type="submit">Send message <span aria-hidden="true">↗</span></button>
         <p class="form-note">
-          This form is delivered through FormSubmit to stuart@1976.london.
+          This form is delivered through FormSubmit to {contactEmail}.
         </p>
       </form>
       <PartnerLinks />

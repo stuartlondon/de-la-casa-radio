@@ -186,13 +186,23 @@ textarea:focus-visible {
     0 0 0 2px rgb(181 193 208 / 14%),
     0 16px 38px rgb(0 0 0 / 36%);
   text-decoration: none;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.home-feature-card:hover,
+.home-feature-card:focus-visible {
+  transform: translateY(-3px);
 }
 
 .home-feature-artwork {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1.65 / 1;
+  aspect-ratio: 1 / 1;
   background: #21160c;
+}
+
+.mixcloud-feature .home-feature-artwork {
+  background: #111;
 }
 
 .home-feature-artwork::after {
@@ -201,6 +211,10 @@ textarea:focus-visible {
   inset: 35% 0 0;
   background: linear-gradient(180deg, transparent, rgb(12 8 5 / 54%));
   pointer-events: none;
+}
+
+.mixcloud-feature .home-feature-artwork::after {
+  display: none;
 }
 
 .home-feature-artwork > img {
@@ -213,36 +227,6 @@ textarea:focus-visible {
 
 .mixcloud-feature:hover .home-feature-artwork > img {
   transform: scale(1.035);
-}
-
-.vinyl-record {
-  position: absolute;
-  z-index: 1;
-  right: 1rem;
-  bottom: 1rem;
-  display: grid;
-  width: clamp(66px, 15vw, 104px);
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 28%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #c99b4c 0 13%, #15110c 14% 18%, transparent 19%),
-    repeating-radial-gradient(circle, #1d1b19 0 2px, #090909 3px 5px);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 55%);
-  animation: vinyl-spin 28s linear infinite;
-}
-
-.vinyl-label {
-  display: grid;
-  width: 25%;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
-  color: #281b0d;
-  font-family: "Courier New", monospace;
-  font-size: clamp(0.45rem, 1vw, 0.65rem);
-  font-weight: 700;
 }
 
 .home-feature-tag {
@@ -486,11 +470,7 @@ body.stream-gallery-theme::before {
   opacity: 0.16;
 }
 
-@keyframes vinyl-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+
 
 .video-heading {
   max-width: 760px;
