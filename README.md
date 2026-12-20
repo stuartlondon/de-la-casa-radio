@@ -7,8 +7,8 @@ The supplied `dlc-tp-01.png` logo leads the site. The Home and Contact pages use
 ## Pages
 
 - **Home** — Community artwork, a scalable animated SVG Mixcloud card, and an Instagram profile card.
-- **Videos** — Cloudflare Stream video gallery.
-- **Contact** — an enquiry form delivered to `contact@dlc.london` through FormSubmit.
+- **Videos** — Live Streams gallery with two media panels.
+- **Contact** — sign-up details for shows, live events, and the community, with an enquiry form delivered to `contact@dlc.london` through FormSubmit.
 
 The floating controls link to the private GitHub repository on the left. Mixcloud and Instagram remain on the right, alongside page icons for Videos and Contact; each page's own icon becomes a Home icon. The legacy `/media/` URL redirects to `/`.
 
@@ -16,7 +16,7 @@ The Home Instagram card links directly to the DLC profile. Instagram blocks the 
 
 Brixton Radio and Hub Studio appear beneath the main content on all pages. Two additional partner-link placeholders are visible until their destinations are supplied.
 
-The local test mix is served only by the development server from the ignored `Music-for-testing/` folder. Playback and download controls are visible but disabled in production until public audio hosting is chosen. The Live card links to Mixcloud Live; the site does not yet host a live stream.
+The local test mix is served only by the development server from the ignored `Music-for-testing/` folder. It is not included in production builds and is not currently shown on the Live Streams page. The site does not host a live radio stream; Mixcloud remains linked from the floating social controls.
 
 To enable the private local audio test on a fresh checkout, create `Music-for-testing/` and place these files in it:
 
@@ -25,7 +25,7 @@ Stuart London - House - DLC4.mp3
 Stuart London - House - DLC4.jpg
 ```
 
-That folder is intentionally Git-ignored. The MP3 is served only by Astro's local development server; it is not part of the production site or deployment ZIP. The site does not host a live radio stream; Mixcloud remains linked from the floating social controls.
+That folder is intentionally Git-ignored. The MP3 is served only by Astro's local development server; it is not part of the production site or deployment ZIP.
 
 ## Run locally
 

@@ -4,70 +4,156 @@ import PartnerLinks from "../components/PartnerLinks.astro";
 
 const sent = Astro.url.searchParams.get("sent") === "1";
 const contactEmail = "contact@dlc.london";
+const mixcloudUrl = "https://www.mixcloud.com/DeLaCasa_Radio/";
+const youtubeUrl = "https://www.youtube.com/@DeLaCasa314";
 ---
 
 <SiteLayout
-  title="Contact — De La Casa Radio"
-  description="Get in touch with De La Casa Radio."
+  title="Join De La Casa Radio"
+  description="Find out how to join the De La Casa Radio community and sign up."
+  themeClass="contact-signup-theme"
 >
-  <section class="contact-layout">
-    <div class="contact-intro">
-      <p class="eyebrow"><span class="eyebrow-line"></span> Get in touch</p>
-      <h1>Say <span>hello.</span></h1>
-      <p>
-        DJs, listeners, friends and collaborators — we’d love to hear from you.
+  <section class="signup-page">
+    <header class="signup-intro">
+      <p class="video-kicker">De La Casa Radio · Sign-up form</p>
+      <h1>Join the De La Casa community</h1>
+      <p class="signup-intro-lead">
+        De La Casa began as a series of house parties and has grown into a
+        community-driven events brand hosting grassroots electronic music events
+        in London and beyond. De La Casa Radio is an extension of that community,
+        giving DJs another way to share their music, perform and connect with
+        like-minded artists.
+      </p>
+      <p class="signup-intro-note">
+        There are several ways to get involved in the De La Casa Community.
       </p>
       <a class="contact-email" href={`mailto:${contactEmail}`}>
-        {contactEmail} <span aria-hidden="true">↗</span>
+        Questions? {contactEmail} <span aria-hidden="true">↗</span>
       </a>
+    </header>
+
+    <div class="signup-options">
+      <article class="signup-option">
+        <p class="signup-option-number">01 / RADIO SHOWS</p>
+        <h2>Pre-recorded Radio Shows</h2>
+        <p>
+          Upload a pre-recorded mix to be featured on our
+          <a href={mixcloudUrl} target="_blank" rel="noopener noreferrer">
+            Mixcloud
+          </a>.
+        </p>
+        <p>
+          Book a slot, upload your mix along with a photo and we'll take care of
+          the rest. You can appear as a guest DJ or apply to become one of our
+          regular residents.
+        </p>
+        <p>
+          These shows are a great way to consistently share your music, test new
+          ideas, grow your audience, and build your confidence behind the decks.
+        </p>
+      </article>
+
+      <article class="signup-option">
+        <p class="signup-option-number">02 / LIVE EVENTS</p>
+        <h2>Live Radio Events</h2>
+        <p>
+          Perform live using your own setup, or join us at one of our partner
+          venues for a live streamed radio event.
+        </p>
+        <p>
+          Watch sets from some of our previous live radio events on
+          <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>.
+        </p>
+        <p>
+          These events are a low-pressure way to play to an audience, create
+          content, network with like-minded DJs and music lovers, and gain
+          experience performing live.
+        </p>
+        <p class="signup-option-note">
+          Sign-ups for live events are managed through our dedicated WhatsApp
+          group.
+        </p>
+      </article>
+
+      <article class="signup-option signup-community-option">
+        <p class="signup-option-number">03 / COMMUNITY</p>
+        <h2>Join the De La Casa community</h2>
+        <p>
+          Meet like-minded DJs, discover opportunities and stay connected with
+          London's grassroots electronic music scene.
+        </p>
+        <p>
+          We host open decks, collaborate with a range of grassroots event
+          brands, and organise our own events throughout the year creating
+          plenty of opportunities to meet people, play music and get involved.
+        </p>
+        <p>
+          We have genre specific groups which also organise their own events
+          making it easy to meet people, discover opportunities and stay up to
+          date with what's happening.
+        </p>
+      </article>
     </div>
 
-    <div class="contact-panel">
-      {sent && (
-        <p class="form-status" role="status">
-          Thanks for getting in touch. Your message has been sent.
-        </p>
-      )}
-      <form
-        class="contact-form"
-        method="post"
-        action={`https://formsubmit.co/${contactEmail}`}
-      >
-        <input type="hidden" name="_subject" value="De La Casa Radio message" />
-        <input type="hidden" name="_template" value="table" />
-        <input
-          type="hidden"
-          name="_next"
-          value="https://dlc.1976.london/contact/?sent=1"
-        />
-        <input
-          class="form-honey"
-          type="text"
-          name="_honey"
-          tabindex="-1"
-          autocomplete="off"
-          aria-hidden="true"
-        />
+    <section class="signup-form-section" aria-labelledby="signup-form-title">
+      <header class="signup-form-intro">
+        <p class="video-kicker">Take the next step</p>
+        <h2 id="signup-form-title">Sign up with De La Casa</h2>
+        <p>Complete the form below and we'll be in touch with the next steps.</p>
+      </header>
 
-        <div class="form-field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required />
-        </div>
-        <div class="form-field">
-          <label for="email">Your email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="form-field">
-          <label for="message">Your message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
-        </div>
+      <div class="contact-panel">
+        {sent && (
+          <p class="form-status" role="status">
+            Thanks for getting in touch. Your message has been sent.
+          </p>
+        )}
+        <form
+          class="contact-form"
+          method="post"
+          action={`https://formsubmit.co/${contactEmail}`}
+        >
+          <input type="hidden" name="_subject" value="De La Casa Radio sign-up" />
+          <input type="hidden" name="_template" value="table" />
+          <input
+            type="hidden"
+            name="_next"
+            value="https://dlc.1976.london/contact/?sent=1"
+          />
+          <input
+            class="form-honey"
+            type="text"
+            name="_honey"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
 
-        <button class="button button-light" type="submit">Send message <span aria-hidden="true">↗</span></button>
-        <p class="form-note">
-          This form is delivered through FormSubmit to {contactEmail}.
-        </p>
-      </form>
-      <PartnerLinks />
-    </div>
+          <div class="form-field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="form-field">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-field">
+            <label for="message">Tell us how you'd like to get involved</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+
+          <button class="button button-light" type="submit">
+            Send your sign-up <span aria-hidden="true">↗</span>
+          </button>
+          <p class="form-note">
+            This form is delivered through FormSubmit to {contactEmail}.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <PartnerLinks />
   </section>
 </SiteLayout>

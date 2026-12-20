@@ -5,15 +5,11 @@ import PartnerLinks from "../components/PartnerLinks.astro";
 const videos = [
   {
     id: "13d6ca49ac4e8ee06535365da9e6f6cd",
-    title: "Street Light Study",
-    description:
-      "A quiet urban frame built around texture, rhythm, and a single point of movement.",
+    title: "Live Stream 01",
   },
   {
     id: "477f9174642e1b44f70dd9efec65af39",
-    title: "Palm Square Atmosphere",
-    description:
-      "Sunlit public space, layered motion, and a softer pace designed to hold the eye.",
+    title: "Live Stream 02",
   },
 ];
 
@@ -22,17 +18,16 @@ const streamThumbnail = (id: string) =>
 ---
 
 <SiteLayout
-  title="Video Gallery — De La Casa Radio"
-  description="A selection of De La Casa Radio videos, presented with Cloudflare Stream."
+  title="Live Streams — De La Casa Radio"
+  description="Watch live streams from De La Casa Radio."
   themeClass="stream-gallery-theme"
 >
   <section class="stream-gallery-page">
     <header class="stream-gallery-heading">
       <p class="video-kicker">De La Casa Radio · Watch</p>
-      <h1>Video Gallery</h1>
+      <h1>Live Streams</h1>
       <p>
-        A compact selection of motion, place, and atmosphere from the De La Casa
-        Radio world.
+        Live sets and sessions from the De La Casa Radio community.
       </p>
     </header>
 
@@ -55,7 +50,6 @@ const streamThumbnail = (id: string) =>
           </button>
           <div class="stream-gallery-copy">
             <h2>{video.title}</h2>
-            <p>{video.description}</p>
           </div>
         </article>
       ))}
