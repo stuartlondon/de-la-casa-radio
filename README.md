@@ -2,6 +2,10 @@
 
 A minimal, three-page Astro website for De La Casa Radio.
 
+## Homepage screenshot
+
+![De La Casa Radio homepage](./screenshots/homepage.jpg)
+
 The supplied `dlc-tp-01.png` logo leads the site. Home uses a dark gold-to-chocolate gradient, Videos uses a dark multicolor gallery gradient, and Contact has a blue-to-teal gradient. The site uses a mobile-first layout.
 
 ## Pages
@@ -68,7 +72,7 @@ The form posts to FormSubmit and redirects to `https://dlc.1976.london/contact/?
 ## Project structure
 
 ```text
-public/images/          Station artwork and latest-mix cover
+public/images/          Station artwork and background texture
 src/
   components/PartnerLinks.astro
   layouts/SiteLayout.astro
